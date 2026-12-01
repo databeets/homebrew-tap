@@ -9,11 +9,11 @@ class Kaban < Formula
   stable do
     # Placeholder SHA-256 values; update via `scripts/bump.py` once the v0.1.0 release is published.
     url "https://github.com/databeets/kaban/archive/refs/tags/v0.1.0.tar.gz"
-    sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+    sha256 "29cc479ee3f6f1ec7d422844a477a6a0efe5fbcbb4f50eb0b0aafaf0f5d530e7"
 
     resource "web-dist" do
       url "https://github.com/databeets/kaban/releases/download/v0.1.0/kaban-web-v0.1.0.tar.gz"
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+      sha256 "d9bd74a588fee13fb8adfbe9f6a8f652e2dba46f0194636d4358abbee4ab957f"
     end
   end
 

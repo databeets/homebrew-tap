@@ -1,7 +1,7 @@
 cask "kaban-mac" do
   version "0.1.0"
   # Replace :no_check with the release SHA-256 via `scripts/bump.py` once v0.1.0 is published.
-  sha256 :no_check
+  sha256 "de79627a60e4c948cf2d0c8b866e44d2a5b44fb5ad9ea3c07fdda72485e24b76"
 
   url "https://github.com/databeets/kaban-mac/releases/download/v#{version}/Kaban-v#{version}.zip"
   name "Kaban"
