@@ -1,23 +1,29 @@
 # Databeets Homebrew Tap
 
-Official [Homebrew](https://brew.sh) tap for **Kaban**, **Kaban Dispatcher**, and **Kaban.app**.
+Official [Homebrew](https://brew.sh) tap for **Kaban**, **Kaban Dispatcher**, **Amy Inlets**, **Kaban.app**, and **Amy.app**.
 
 ## Install
 
 ```sh
 brew tap databeets/tap
 
-# Kaban server, Web UI, CLI (`kaban`), MCP server (`kaban mcp`), and `kaban-morning-brief`
+# Kaban server, Web UI (with Timeline/Gantt & 6 workflow templates), CLI (`kaban`), MCP (`kaban mcp`)
 brew install databeets/tap/kaban
 
 # Event-driven agent dispatcher (`kaban-dispatcher`)
 brew install databeets/tap/kaban-dispatcher
 
-# Native macOS app, menu bar item, and Dock badge (macOS 26 Tahoe or newer)
+# Read-only signal ingestion, recurrence scheduler, Org Brain template & 14 Amy skills (`amy-inlets`)
+brew install databeets/tap/amy-inlets
+
+# Native macOS board app, menu bar item, and Dock badge (macOS 26 Tahoe or newer)
 brew install --cask databeets/tap/kaban-mac
+
+# Native macOS Amy menu-bar + Studio Chief of Staff app (macOS 15 Sequoia or newer)
+brew install --cask databeets/tap/amy-mac
 ```
 
-> **Gatekeeper note (`kaban-mac`):** `Kaban.app` is currently **ad-hoc signed (not Apple notarized)**, so macOS Gatekeeper may block the first launch. If blocked, run `xattr -dr com.apple.quarantine /Applications/Kaban.app` or right-click `/Applications/Kaban.app` in Finder → **Open**.
+> **Gatekeeper note (`kaban-mac`, `amy-mac`):** Both apps are currently **ad-hoc signed (not Apple notarized)**, so macOS Gatekeeper may block the first launch. If blocked, run `xattr -dr com.apple.quarantine /Applications/Kaban.app` (or `/Applications/Amy.app`) or right-click the app in Finder → **Open**.
 
 ### Installing from `main` (`--HEAD`)
 
@@ -26,6 +32,7 @@ Before a tagged release is cut (or to track `main`), install the CLI/server form
 ```sh
 brew install --HEAD databeets/tap/kaban
 brew install --HEAD databeets/tap/kaban-dispatcher
+brew install --HEAD databeets/tap/amy-inlets
 ```
 
 > Note: `--HEAD` installs of `kaban` skip the pre-built `web-dist` release asset. To serve the Web UI from a `--HEAD` build, build `web/dist` and set `KABAN_WEB_DIR`.

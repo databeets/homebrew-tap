@@ -8,12 +8,12 @@ class Kaban < Formula
 
   stable do
     # Placeholder SHA-256 values; update via `scripts/bump.py` once the v0.1.0 release is published.
-    url "https://github.com/databeets/kaban/archive/refs/tags/v0.1.0.tar.gz"
-    sha256 "29cc479ee3f6f1ec7d422844a477a6a0efe5fbcbb4f50eb0b0aafaf0f5d530e7"
+    url "https://github.com/databeets/kaban/archive/refs/tags/v0.2.0.tar.gz"
+    sha256 "921eae9cef1605a0e3cc08df0da54b3dce2b340c33e0190feda42e77f99523ec"
 
     resource "web-dist" do
-      url "https://github.com/databeets/kaban/releases/download/v0.1.0/kaban-web-v0.1.0.tar.gz"
-      sha256 "d9bd74a588fee13fb8adfbe9f6a8f652e2dba46f0194636d4358abbee4ab957f"
+      url "https://github.com/databeets/kaban/releases/download/v0.2.0/kaban-web-v0.2.0.tar.gz"
+      sha256 "59243c35d3710785f0576e945dc8bd063aab73cf8ecdc4ca7ebbd0d3a349073a"
     end
   end
 
