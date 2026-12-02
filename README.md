@@ -17,6 +17,8 @@ brew install databeets/tap/kaban-dispatcher
 brew install --cask databeets/tap/kaban-mac
 ```
 
+> **Gatekeeper note (`kaban-mac`):** `Kaban.app` is currently **ad-hoc signed (not Apple notarized)**, so macOS Gatekeeper may block the first launch. If blocked, run `xattr -dr com.apple.quarantine /Applications/Kaban.app` or right-click `/Applications/Kaban.app` in Finder → **Open**.
+
 ### Installing from `main` (`--HEAD`)
 
 Before a tagged release is cut (or to track `main`), install the CLI/server formulae from `HEAD`:

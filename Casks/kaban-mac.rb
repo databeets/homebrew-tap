@@ -19,4 +19,11 @@ cask "kaban-mac" do
     "~/Library/Preferences/xyz.databeets.kaban.plist",
     "~/Library/Saved Application State/xyz.databeets.kaban.savedState",
   ]
+
+  caveats <<~EOS
+    Kaban.app is currently ad-hoc signed and not Apple notarized, so macOS Gatekeeper may block the first launch.
+    If macOS warns that the app cannot be opened or verified, clear the quarantine attribute or use Finder:
+      xattr -dr com.apple.quarantine /Applications/Kaban.app
+    Or right-click /Applications/Kaban.app in Finder and choose Open.
+  EOS
 end
