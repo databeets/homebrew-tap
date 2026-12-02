@@ -1,7 +1,6 @@
 class KabanDispatcher < Formula
   desc "Event-driven agent dispatcher for Kaban boards"
   homepage "https://github.com/databeets/kaban-dispatcher"
-  # Placeholder SHA-256; update via `scripts/bump.py` once the v0.1.0 tag is published.
   url "https://github.com/databeets/kaban-dispatcher/archive/refs/tags/v0.1.0.tar.gz"
   sha256 "9bbe9998fec42243d2eba9a285b5d8ab9e64fddb19b6a280a936fcfd4149d2f2"
   license "MIT"

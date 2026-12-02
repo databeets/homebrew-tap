@@ -7,7 +7,6 @@ class Kaban < Formula
   head "https://github.com/databeets/kaban.git", branch: "main"
 
   stable do
-    # Placeholder SHA-256 values; update via `scripts/bump.py` once the v0.1.0 release is published.
     url "https://github.com/databeets/kaban/archive/refs/tags/v0.2.0.tar.gz"
     sha256 "921eae9cef1605a0e3cc08df0da54b3dce2b340c33e0190feda42e77f99523ec"
 

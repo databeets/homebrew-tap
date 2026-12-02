@@ -6,8 +6,9 @@ Official [Homebrew](https://brew.sh) tap for **Kaban**, **Kaban Dispatcher**, **
 
 ```sh
 brew tap databeets/tap
+brew trust databeets/tap   # required by Homebrew 7 for third-party taps
 
-# Kaban server, Web UI (with Timeline/Gantt & 6 workflow templates), CLI (`kaban`), MCP (`kaban mcp`)
+# Kaban server, Web UI (with Timeline/Gantt & 7 workflow templates), CLI (`kaban`), MCP (`kaban mcp`)
 brew install databeets/tap/kaban
 
 # Event-driven agent dispatcher (`kaban-dispatcher`)
@@ -56,9 +57,11 @@ Default service settings:
 | Example workflows | `$(brew --prefix)/opt/kaban/share/kaban/workflows` |
 | Log file | `$(brew --prefix)/var/log/kaban.log` |
 
+> **Port note (`4180` vs. `4100`):** `brew services start databeets/tap/kaban` binds to `http://127.0.0.1:4180`, whereas `Kaban.app` and `kaban-dispatcher` default to `4100`. Point `Kaban.app` (**Settings** → **Server address**), `kaban-dispatcher.toml` (`[server] url`), and `KABAN_URL` at `http://127.0.0.1:4180` when connecting to the Homebrew service (`Amy.app` defaults to `4180`).
+
 ### Kaban dispatcher
 
-1. Create your configuration at `$(brew --prefix)/etc/kaban-dispatcher/kaban-dispatcher.toml`.
+1. Create your configuration at `$(brew --prefix)/etc/kaban-dispatcher/kaban-dispatcher.toml` with `[server]` `url = "http://127.0.0.1:4180"`.
 2. Verify connectivity and profiles against the running Kaban server:
    ```sh
    kaban-dispatcher --config "$(brew --prefix)/etc/kaban-dispatcher/kaban-dispatcher.toml" --check
