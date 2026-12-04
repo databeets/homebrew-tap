@@ -1,8 +1,8 @@
 class AmyInlets < Formula
   desc "Read-only signal ingestion, recurrence scheduler, Org Brain template, and skills for Amy + Kaban"
   homepage "https://github.com/databeets/amy"
-  url "https://github.com/databeets/amy/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "ecbe3398118f0fcd50a1805d082eb2935a1d58e86140dddd5c2d82fabc8916aa"
+  url "https://github.com/databeets/amy/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "feedd02dfdabc88e4b0e4a680a42e52913728bab71ce5723b2481f69cf7a011b"
   license "MIT"
   head "https://github.com/databeets/amy.git", branch: "main"
 
