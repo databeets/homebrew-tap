@@ -1,17 +1,18 @@
 class AmyInlets < Formula
-  desc "Read-only signal ingestion, recurrence scheduler, Org Brain template, and skills for Amy + Kaban"
+  desc "Amy CLIs (amy-inlets + amy-docs), Org Brain template, and 21 portable Agent Skills"
   homepage "https://github.com/databeets/amy"
-  url "https://github.com/databeets/amy/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "feedd02dfdabc88e4b0e4a680a42e52913728bab71ce5723b2481f69cf7a011b"
+  url "https://github.com/databeets/amy/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "a4bd9f59e4a61851c868549b22a80661f66ce40a1193bf5bca9f72e309fba078"
   license "MIT"
   head "https://github.com/databeets/amy.git", branch: "main"
 
   depends_on "python@3.14"
 
   def install
-    # Pure Python 3.14 stdlib package (zero external runtime dependencies),
-    # so this installs 100% offline inside Homebrew's build sandbox.
+    # Pure Python 3.14 stdlib packages (zero external runtime dependencies),
+    # so both CLIs install 100% offline inside Homebrew's build sandbox.
     (libexec/"lib").install "inlets/src/amy_inlets"
+    (libexec/"lib").install "docs-cli/src/amy_docs"
 
     python3 = Formula["python@3.14"].opt_bin/"python3.14"
     (bin/"amy-inlets").write <<~SH
@@ -20,6 +21,13 @@ class AmyInlets < Formula
       exec "#{python3}" -m amy_inlets "$@"
     SH
     chmod 0755, bin/"amy-inlets"
+
+    (bin/"amy-docs").write <<~SH
+      #!/bin/sh
+      export PYTHONPATH="#{libexec}/lib${PYTHONPATH:+:$PYTHONPATH}"
+      exec "#{python3}" -m amy_docs "$@"
+    SH
+    chmod 0755, bin/"amy-docs"
 
     (share/"amy").install "skills", "org-brain-template", "examples", "scripts"
     (share/"amy/inlets-examples").install Dir["inlets/examples/*"]
@@ -33,19 +41,23 @@ class AmyInlets < Formula
 
   def caveats
     <<~EOS
-      Example configuration and assets are installed under:
+      Installs both `amy-inlets` and `amy-docs` CLIs.
+      Example configuration, skills, and Org Brain starter live under:
         #{opt_share}/amy/inlets-examples/inlets.toml
         #{opt_share}/amy/skills/
         #{opt_share}/amy/org-brain-template/
 
-      Copy and customize your config at:
+      Verify `amy-docs` environment & adapters:
+        amy-docs doctor
+
+      Copy and customize your inlets config at:
         #{etc}/amy-inlets/inlets.toml
 
-      Validate and dry-run before enabling the service:
+      Validate and dry-run before enabling the inlets service:
         amy-inlets validate --config #{etc}/amy-inlets/inlets.toml
         amy-inlets run --once --dry-run --config #{etc}/amy-inlets/inlets.toml
 
-      Start the background service:
+      Start the inlets background service:
         brew services start databeets/tap/amy-inlets
     EOS
   end
@@ -60,5 +72,6 @@ class AmyInlets < Formula
 
   test do
     assert_match "valid", shell_output("#{bin}/amy-inlets validate --config #{share}/amy/inlets-examples/inlets.toml")
+    assert_match "amy-docs 0.3.0", shell_output("#{bin}/amy-docs --version")
   end
 end

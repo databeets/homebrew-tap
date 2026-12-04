@@ -1,8 +1,8 @@
 class KabanDispatcher < Formula
   desc "Event-driven agent dispatcher for Kaban boards"
   homepage "https://github.com/databeets/kaban-dispatcher"
-  url "https://github.com/databeets/kaban-dispatcher/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "9bbe9998fec42243d2eba9a285b5d8ab9e64fddb19b6a280a936fcfd4149d2f2"
+  url "https://github.com/databeets/kaban-dispatcher/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "694d47494f7d6eedcf0aef94118f8eb97a96c76af9c44ac80c44f3c367b24d10"
   license "MIT"
   head "https://github.com/databeets/kaban-dispatcher.git", branch: "main"
 

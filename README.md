@@ -14,7 +14,7 @@ brew install databeets/tap/kaban
 # Event-driven agent dispatcher (`kaban-dispatcher`)
 brew install databeets/tap/kaban-dispatcher
 
-# Read-only signal ingestion, recurrence scheduler, Org Brain template & 14 Amy skills (`amy-inlets`)
+# Read-only signal ingestion (`amy-inlets`), document package CLI (`amy-docs`), Org Brain template & 21 Amy skills
 brew install databeets/tap/amy-inlets
 
 # Native macOS board app, menu bar item, and Dock badge (macOS 26 Tahoe or newer)
