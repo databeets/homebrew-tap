@@ -7,12 +7,12 @@ class Kaban < Formula
   head "https://github.com/databeets/kaban.git", branch: "main"
 
   stable do
-    url "https://github.com/databeets/kaban/archive/refs/tags/v0.4.0.tar.gz"
-    sha256 "0c31824a867653c938eb7d3252f9f1f5dbc05c71e2a128f72a506c94db770088"
+    url "https://github.com/databeets/kaban/archive/refs/tags/v0.5.0.tar.gz"
+    sha256 "2d35f5ad0745481de5d1cf5a3235ad46f00325489d58de5edc60001ebae49a34"
 
     resource "web-dist" do
-      url "https://github.com/databeets/kaban/releases/download/v0.4.0/kaban-web-v0.4.0.tar.gz"
-      sha256 "79b3fa79f0a3c88f8db4a5a3c79ccd624d3f0654322b814396caabcfe3f97414"
+      url "https://github.com/databeets/kaban/releases/download/v0.5.0/kaban-web-v0.5.0.tar.gz"
+      sha256 "d732e6e4489fd8ac238d1692484a07ee1e29eb5abded5aedf299ee5a7db7f419"
     end
   end
 

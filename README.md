@@ -8,7 +8,7 @@ Official [Homebrew](https://brew.sh) tap for **Kaban**, **Kaban Dispatcher**, **
 brew tap databeets/tap
 brew trust databeets/tap   # required by Homebrew 7 for third-party taps
 
-# Kaban server, Web UI (with Timeline/Gantt & 7 workflow templates), CLI (`kaban`), MCP (`kaban mcp`)
+# Kaban server, Web UI (with Timeline/Gantt & 8 workflow templates), CLI (`kaban`), MCP (`kaban mcp`)
 brew install databeets/tap/kaban
 
 # Event-driven agent dispatcher (`kaban-dispatcher`)
@@ -65,7 +65,7 @@ Default service settings:
 
 ### Kaban dispatcher
 
-1. Create your configuration at `~/.config/databeets/dispatcher.toml` (or under `[dispatcher]` in `~/.config/databeets/config.toml`, with legacy `/opt/homebrew/etc/kaban-dispatcher/kaban-dispatcher.toml` fallback still supported) and place agent skills in `~/.config/databeets/skills/`.
+1. Configure your dispatcher in the unified `~/.config/databeets/config.toml` (`[agents]` / `[runners.*]`, optionally `[dispatcher]`; an optional standalone `~/.config/databeets/dispatcher.toml` is also supported) and place agent skills in `~/.config/databeets/skills/`.
 2. Verify connectivity and profiles against the running Kaban server:
    ```sh
    kaban-dispatcher --check

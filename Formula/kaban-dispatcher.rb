@@ -1,8 +1,8 @@
 class KabanDispatcher < Formula
   desc "Event-driven agent dispatcher for Kaban boards"
   homepage "https://github.com/databeets/kaban-dispatcher"
-  url "https://github.com/databeets/kaban-dispatcher/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "e752b3981b62fae27bd02cb0dff0fa20f8b5ef9aaaf4ac0022bccff4876ca3d8"
+  url "https://github.com/databeets/kaban-dispatcher/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "fd4e93d7f4d9caa0b7e2d4b22336dab0f4cb9852cfd66e2211dc980b58d0d8fc"
   license "MIT"
   head "https://github.com/databeets/kaban-dispatcher.git", branch: "main"
 
@@ -24,9 +24,10 @@ class KabanDispatcher < Formula
 
   def caveats
     <<~EOS
-      Place your dispatcher configuration at:
-        ~/.config/databeets/dispatcher.toml
-      (or under `[dispatcher]` in ~/.config/databeets/config.toml).
+      Configure your dispatcher in the unified config file:
+        ~/.config/databeets/config.toml
+      under `[agents]` / `[runners.*]` (optionally `[dispatcher]`;
+      a standalone ~/.config/databeets/dispatcher.toml is also supported).
 
       Install or place agent skills in:
         ~/.config/databeets/skills/
