@@ -1,6 +1,6 @@
 cask "kaban-mac" do
-  version "0.1.0"
-  sha256 "de79627a60e4c948cf2d0c8b866e44d2a5b44fb5ad9ea3c07fdda72485e24b76"
+  version "0.2.0"
+  sha256 "51955fa6db6d46bc2b270a5d2525855c0357c270dab6ad7e53a3f579c072730a"
 
   url "https://github.com/databeets/kaban-mac/releases/download/v#{version}/Kaban-v#{version}.zip"
   name "Kaban"
@@ -20,9 +20,9 @@ cask "kaban-mac" do
   ]
 
   caveats <<~EOS
-    If you run the Kaban server via Homebrew (`brew services start databeets/tap/kaban`),
-    it listens on http://127.0.0.1:4180. Kaban.app defaults to port 4100, so open
-    Settings (Cmd-,) and set Server address to http://127.0.0.1:4180.
+    Kaban.app connects to http://127.0.0.1:4180 by default, matching
+    `brew services start databeets/tap/kaban`. You can change the server address
+    in Settings (Cmd-,).
 
     Kaban.app is currently ad-hoc signed and not Apple notarized, so macOS Gatekeeper may block the first launch.
     If macOS warns that the app cannot be opened or verified, clear the quarantine attribute or use Finder:

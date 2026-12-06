@@ -14,7 +14,7 @@ brew install databeets/tap/kaban
 # Event-driven agent dispatcher (`kaban-dispatcher`)
 brew install databeets/tap/kaban-dispatcher
 
-# Read-only signal ingestion (`amy-inlets`), document package CLI (`amy-docs`), Org Brain template & 21 Amy skills
+# Read-only signal ingestion (`amy-inlets`), document package CLI (`amy-docs`), Org Brain template & 24 Amy skills
 brew install databeets/tap/amy-inlets
 
 # Native macOS board app, menu bar item, and Dock badge (macOS 26 Tahoe or newer)
@@ -42,7 +42,10 @@ brew install --HEAD databeets/tap/amy-inlets
 
 ### Kaban server
 
+Create the XDG user directories before starting the service so `launchd` can open the log file cleanly:
+
 ```sh
+mkdir -p ~/.config/databeets ~/.local/share/databeets/kaban ~/.local/state/databeets/logs
 brew services start databeets/tap/kaban
 ```
 
@@ -52,26 +55,48 @@ Default service settings:
 |---|---|
 | Bind address | `http://127.0.0.1:4180` |
 | Storage backend | `sqlite` |
-| Data directory | `$(brew --prefix)/var/kaban` |
+| Optional shared config | `~/.config/databeets/config.toml` |
+| Data directory | `~/.local/share/databeets/kaban` |
 | Web UI bundle | `$(brew --prefix)/opt/kaban/share/kaban/web` |
 | Example workflows | `$(brew --prefix)/opt/kaban/share/kaban/workflows` |
-| Log file | `$(brew --prefix)/var/log/kaban.log` |
+| Log file | `~/.local/state/databeets/logs/kaban.log` |
 
-> **Port note (`4180` vs. `4100`):** `brew services start databeets/tap/kaban` binds to `http://127.0.0.1:4180`, whereas `Kaban.app` and `kaban-dispatcher` default to `4100`. Point `Kaban.app` (**Settings** → **Server address**), `kaban-dispatcher.toml` (`[server] url`), and `KABAN_URL` at `http://127.0.0.1:4180` when connecting to the Homebrew service (`Amy.app` defaults to `4180`).
+> **Port note (`4180`):** `kaban`, `kaban-dispatcher`, `amy-inlets`, `Kaban.app`, and `Amy.app` all default to `http://127.0.0.1:4180`.
 
 ### Kaban dispatcher
 
-1. Create your configuration at `$(brew --prefix)/etc/kaban-dispatcher/kaban-dispatcher.toml` with `[server]` `url = "http://127.0.0.1:4180"`.
+1. Create your configuration at `~/.config/databeets/dispatcher.toml` (or under `[dispatcher]` in `~/.config/databeets/config.toml`, with legacy `/opt/homebrew/etc/kaban-dispatcher/kaban-dispatcher.toml` fallback still supported) and place agent skills in `~/.config/databeets/skills/`.
 2. Verify connectivity and profiles against the running Kaban server:
    ```sh
-   kaban-dispatcher --config "$(brew --prefix)/etc/kaban-dispatcher/kaban-dispatcher.toml" --check
+   kaban-dispatcher --check
    ```
-3. Start the service:
+3. Create runtime/log directories and start the service:
    ```sh
+   mkdir -p ~/.local/share/databeets/dispatcher ~/.local/state/databeets/logs
    brew services start databeets/tap/kaban-dispatcher
    ```
 
-Logs are written to `$(brew --prefix)/var/log/kaban-dispatcher.log`.
+Logs are written to `~/.local/state/databeets/logs/kaban-dispatcher.log`.
+
+### Amy Inlets & Skills
+
+1. Install the bundled read-only skills from `$(brew --prefix)/opt/amy-inlets/share/amy/skills/` into `~/.config/databeets/skills/` (pass `--link-agents` to also symlink into `~/.agents/skills/`):
+   ```sh
+   sh "$(brew --prefix)/opt/amy-inlets/share/amy/scripts/install-skills.sh"
+   ```
+2. Copy and customize your inlets configuration at `~/.config/databeets/inlets.toml` (starter at `$(brew --prefix)/opt/amy-inlets/share/amy/inlets-examples/inlets.toml`; legacy `/opt/homebrew/etc/amy-inlets/inlets.toml` fallback is still supported).
+3. Validate and dry-run:
+   ```sh
+   amy-inlets validate
+   amy-inlets run --once --dry-run
+   ```
+4. Create runtime/log directories and start the service:
+   ```sh
+   mkdir -p ~/.local/share/databeets/inlets ~/.local/state/databeets/logs
+   brew services start databeets/tap/amy-inlets
+   ```
+
+Logs are written to `~/.local/state/databeets/logs/amy-inlets.log`.
 
 ## Release maintenance
 

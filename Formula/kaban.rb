@@ -7,12 +7,12 @@ class Kaban < Formula
   head "https://github.com/databeets/kaban.git", branch: "main"
 
   stable do
-    url "https://github.com/databeets/kaban/archive/refs/tags/v0.3.1.tar.gz"
-    sha256 "9dd049c3bd1e3ebd72deaa6657b4338c9d5fc6b32aba8dbe6a067fd41d2eb995"
+    url "https://github.com/databeets/kaban/archive/refs/tags/v0.4.0.tar.gz"
+    sha256 "0c31824a867653c938eb7d3252f9f1f5dbc05c71e2a128f72a506c94db770088"
 
     resource "web-dist" do
-      url "https://github.com/databeets/kaban/releases/download/v0.3.1/kaban-web-v0.3.1.tar.gz"
-      sha256 "2378bcd273951f6467bf80a7df9ee5465ac78522bb92d986b0cb51b6386ab6eb"
+      url "https://github.com/databeets/kaban/releases/download/v0.4.0/kaban-web-v0.4.0.tar.gz"
+      sha256 "79b3fa79f0a3c88f8db4a5a3c79ccd624d3f0654322b814396caabcfe3f97414"
     end
   end
 
@@ -208,19 +208,22 @@ class Kaban < Formula
     end
   end
 
-  def post_install
-    (var/"kaban").mkpath
-    (var/"log").mkpath
-  end
-
   def caveats
     s = <<~EOS
+      Create the XDG user directories before starting the service so launchd
+      can open the log file cleanly:
+        mkdir -p ~/.config/databeets ~/.local/share/databeets/kaban ~/.local/state/databeets/logs
+
       Start the Kaban server as a background service:
         brew services start databeets/tap/kaban
 
-      By default the service listens on http://127.0.0.1:4180 and stores SQLite
-      data in:
-        #{var}/kaban
+      By default the service listens on http://127.0.0.1:4180, reads optional
+      shared configuration from:
+        ~/.config/databeets/config.toml
+      stores SQLite data in:
+        ~/.local/share/databeets/kaban
+      and writes logs to:
+        ~/.local/state/databeets/logs/kaban.log
 
       Example workflow definitions are installed in:
         #{opt_pkgshare}/workflows
@@ -238,8 +241,11 @@ class Kaban < Formula
   end
 
   service do
+    data_dir = Pathname.new(Dir.home)/".local/share/databeets/kaban"
+    log_dir = Pathname.new(Dir.home)/".local/state/databeets/logs"
+
     env = {
-      KABAN_DATA_DIR: var/"kaban",
+      KABAN_DATA_DIR: data_dir,
       KABAN_PORT:     "4180",
       KABAN_STORAGE:  "sqlite",
     }
@@ -247,9 +253,9 @@ class Kaban < Formula
 
     run [opt_bin/"kaban-server"]
     keep_alive true
-    working_dir var/"kaban"
-    log_path var/"log/kaban.log"
-    error_log_path var/"log/kaban.log"
+    working_dir data_dir
+    log_path log_dir/"kaban.log"
+    error_log_path log_dir/"kaban.log"
     environment_variables env
   end
 

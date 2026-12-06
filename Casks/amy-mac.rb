@@ -1,6 +1,6 @@
 cask "amy-mac" do
-  version "0.2.0"
-  sha256 "aa7617ed554b3e1a69db075837f5db398370f42ae8b16786158882e10f057d77"
+  version "0.3.0"
+  sha256 "2494529af790d260e4d8ac7cf2698d8edbde7c17dad69e8fed09ab3aef3a33d9"
 
   url "https://github.com/databeets/amy-mac/releases/download/v#{version}/Amy-v#{version}.zip"
   name "Amy"
