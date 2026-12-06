@@ -1,8 +1,8 @@
 class AmyInlets < Formula
-  desc "Amy CLIs (amy-inlets + amy-docs), Org Brain template, and 21 portable Agent Skills"
+  desc "Amy CLIs (amy-inlets + amy-docs), Org Brain template, and 23 portable Agent Skills"
   homepage "https://github.com/databeets/amy"
-  url "https://github.com/databeets/amy/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "3ef68502ec76124705f714a155992a49598973f2ad76d281ea5054f25a91a9aa"
+  url "https://github.com/databeets/amy/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "1049a8ebcac4489d24a84b6ca340e9125b2b47972905ad858ba20684509b7972"
   license "MIT"
   head "https://github.com/databeets/amy.git", branch: "main"
 
@@ -72,7 +72,7 @@ class AmyInlets < Formula
 
   test do
     assert_match "valid", shell_output("#{bin}/amy-inlets validate --config #{share}/amy/inlets-examples/inlets.toml")
-    assert_match "amy-inlets 0.5.0", shell_output("#{bin}/amy-inlets --version")
-    assert_match "amy-docs 0.5.0", shell_output("#{bin}/amy-docs --version")
+    assert_match "amy-inlets 0.6.0", shell_output("#{bin}/amy-inlets --version")
+    assert_match "amy-docs 0.6.0", shell_output("#{bin}/amy-docs --version")
   end
 end
