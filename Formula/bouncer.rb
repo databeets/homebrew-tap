@@ -14,10 +14,18 @@ class Bouncer < Formula
     (libexec/"lib").install "src/bouncer"
 
     python3 = Formula["python@3.14"].opt_bin/"python3.14"
+    (libexec/"bin").mkpath
+    (libexec/"bin/bouncer-entry.py").write <<~PY
+      import sys
+
+      sys.path.insert(0, #{(libexec/"lib").to_s.inspect})
+      from bouncer.cli import main
+
+      raise SystemExit(main())
+    PY
     (bin/"bouncer").write <<~SH
       #!/bin/sh
-      export PYTHONPATH="#{libexec}/lib${PYTHONPATH:+:$PYTHONPATH}"
-      exec "#{python3}" -m bouncer "$@"
+      exec "#{python3}" -I "#{libexec}/bin/bouncer-entry.py" "$@"
     SH
     chmod 0755, bin/"bouncer"
   end
@@ -56,5 +64,14 @@ class Bouncer < Formula
   test do
     assert_match "bouncer 0.1.1", shell_output("#{bin}/bouncer --version")
     assert_match "usage: bouncer", shell_output("#{bin}/bouncer --help").downcase
+
+    # Verify isolated mode (-I) blocks CWD shadowing and hostile PYTHONPATH injection.
+    (testpath/"bouncer").mkpath
+    (testpath/"bouncer/__init__.py").write("raise RuntimeError('cwd bouncer shadowed')\n")
+    (testpath/"json.py").write("raise RuntimeError('cwd json shadowed')\n")
+    evil = testpath/"evil"
+    evil.mkpath
+    (evil/"bouncer.py").write("raise RuntimeError('PYTHONPATH shadowed')\n")
+    assert_match "bouncer 0.1.1", shell_output("PYTHONPATH='#{evil}' #{bin}/bouncer --version")
   end
 end
