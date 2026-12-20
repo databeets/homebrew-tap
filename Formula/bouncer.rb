@@ -1,8 +1,8 @@
 class Bouncer < Formula
   desc "Local capability-enforcing MCP gateway for AI coding agents"
   homepage "https://github.com/databeets/bouncer"
-  url "https://github.com/databeets/bouncer/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "c6442b4329615c53c337cb1243e989230c5e89a1ad33b8742a024ced1839956e"
+  url "https://github.com/databeets/bouncer/archive/refs/tags/v0.1.1.tar.gz"
+  sha256 "fa7be99b6f521ecc9d303eb0f9a46c15b41272bfa39a472b9d07f25ee498fb4b"
   license "MIT"
   head "https://github.com/databeets/bouncer.git", branch: "main"
 
@@ -33,10 +33,11 @@ class Bouncer < Formula
       Create the log directory before starting the background service:
         mkdir -p ~/.local/state/databeets/logs
 
-      Start the background service (listens on http://127.0.0.1:8090):
+      Start the background service (listens on http://127.0.0.1:8090 and ~/.local/state/databeets/bouncer.sock):
         brew services start databeets/tap/bouncer
 
-      Open the authenticated Web UI:
+      Check live status or open the authenticated Web UI:
+        bouncer status
         bouncer ui
 
       Logs are written to:
@@ -53,7 +54,7 @@ class Bouncer < Formula
   end
 
   test do
-    assert_match "bouncer 0.1.0", shell_output("#{bin}/bouncer --version")
+    assert_match "bouncer 0.1.1", shell_output("#{bin}/bouncer --version")
     assert_match "usage: bouncer", shell_output("#{bin}/bouncer --help").downcase
   end
 end

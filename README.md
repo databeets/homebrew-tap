@@ -1,6 +1,6 @@
 # Databeets Homebrew Tap
 
-Official [Homebrew](https://brew.sh) tap for **Kaban**, **Kaban Dispatcher**, **Amy Inlets**, **Bouncer**, **Kaban.app**, and **Amy.app**.
+Official [Homebrew](https://brew.sh) tap for **Kaban**, **Kaban Dispatcher**, **Amy Inlets**, **Bouncer**, **Kaban.app**, **Amy.app**, and **Bouncer.app**.
 
 ## Install
 
@@ -25,9 +25,12 @@ brew install --cask databeets/tap/kaban-mac
 
 # Native macOS Amy menu-bar + Studio Chief of Staff app (macOS 15 Sequoia or newer)
 brew install --cask databeets/tap/amy-mac
+
+# Native macOS menubar companion for bouncer MCP gateway (macOS 14 Sonoma or newer)
+brew install --cask databeets/tap/bouncer-mac
 ```
 
-> **Gatekeeper note (`kaban-mac`, `amy-mac`):** Both apps are currently **ad-hoc signed (not Apple notarized)**, so macOS Gatekeeper may block the first launch. If blocked, run `xattr -dr com.apple.quarantine /Applications/Kaban.app` (or `/Applications/Amy.app`) or right-click the app in Finder → **Open**.
+> **Gatekeeper note (`kaban-mac`, `amy-mac`, `bouncer-mac`):** These apps are currently **ad-hoc signed (not Apple notarized)**, so macOS Gatekeeper may block the first launch. If blocked, run `xattr -dr com.apple.quarantine /Applications/Kaban.app` (or `/Applications/Amy.app`, `/Applications/Bouncer.app`) or right-click the app in Finder → **Open**.
 
 ### Installing from `main` (`--HEAD`)
 
