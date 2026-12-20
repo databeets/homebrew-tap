@@ -1,6 +1,6 @@
 # Databeets Homebrew Tap
 
-Official [Homebrew](https://brew.sh) tap for **Kaban**, **Kaban Dispatcher**, **Amy Inlets**, **Kaban.app**, and **Amy.app**.
+Official [Homebrew](https://brew.sh) tap for **Kaban**, **Kaban Dispatcher**, **Amy Inlets**, **Bouncer**, **Kaban.app**, and **Amy.app**.
 
 ## Install
 
@@ -16,6 +16,9 @@ brew install databeets/tap/kaban-dispatcher
 
 # Read-only signal ingestion (`amy-inlets`), document package CLI (`amy-docs`), Org Brain template & 24 Amy skills
 brew install databeets/tap/amy-inlets
+
+# Local capability-enforcing MCP gateway for AI coding agents (`bouncer`)
+brew install databeets/tap/bouncer
 
 # Native macOS board app, menu bar item, and Dock badge (macOS 26 Tahoe or newer)
 brew install --cask databeets/tap/kaban-mac
@@ -34,6 +37,7 @@ Before a tagged release is cut (or to track `main`), install the CLI/server form
 brew install --HEAD databeets/tap/kaban
 brew install --HEAD databeets/tap/kaban-dispatcher
 brew install --HEAD databeets/tap/amy-inlets
+brew install --HEAD databeets/tap/bouncer
 ```
 
 > Note: `--HEAD` installs of `kaban` skip the pre-built `web-dist` release asset. To serve the Web UI from a `--HEAD` build, build `web/dist` and set `KABAN_WEB_DIR`.
@@ -97,6 +101,28 @@ Logs are written to `~/.local/state/databeets/logs/kaban-dispatcher.log`.
    ```
 
 Logs are written to `~/.local/state/databeets/logs/amy-inlets.log`.
+
+### Bouncer MCP gateway
+
+1. Add an upstream MCP provider and sign in via OAuth 2.1 (or configure a static token):
+   ```sh
+   bouncer provider add linear --url https://mcp.linear.app/mcp --login
+   ```
+2. Create a named persistent grant for each coding harness:
+   ```sh
+   bouncer grant add claude-code --mode shadow --allow "linear__list_*,linear__get_*"
+   ```
+3. Create the log directory and start the service (listens on `http://127.0.0.1:8090`):
+   ```sh
+   mkdir -p ~/.local/state/databeets/logs
+   brew services start databeets/tap/bouncer
+   ```
+4. Open the authenticated Web UI:
+   ```sh
+   bouncer ui
+   ```
+
+Logs are written to `~/.local/state/databeets/logs/bouncer.log`.
 
 ## Release maintenance
 
