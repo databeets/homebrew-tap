@@ -107,7 +107,7 @@ Logs are written to `~/.local/state/databeets/logs/amy-inlets.log`.
 
 ### Bouncer MCP gateway
 
-1. Add an upstream MCP provider and sign in via OAuth 2.1 (or configure a static token):
+1. Add an upstream MCP provider and sign in via OAuth 2.1 (or pass a static token via clipboard — e.g. `--auth static --token-clipboard --clear-clipboard`, or `bouncer auth set <provider> --from-clipboard`):
    ```sh
    bouncer provider add linear --url https://mcp.linear.app/mcp --login
    ```
@@ -115,17 +115,18 @@ Logs are written to `~/.local/state/databeets/logs/amy-inlets.log`.
    ```sh
    bouncer grant add claude-code --mode shadow --allow "linear__list_*,linear__get_*"
    ```
-3. Create the log directory and start the service (listens on `http://127.0.0.1:8090`):
+3. Start the service (listens on `http://127.0.0.1:8090` and `~/.local/state/databeets/bouncer.sock`; Bouncer creates `~/.local/state/databeets` at `0700` automatically — do not pre-create a `logs/` dir):
    ```sh
-   mkdir -p ~/.local/state/databeets/logs
    brew services start databeets/tap/bouncer
+   # Or install the hardened LaunchAgent directly (Umask 077, 0600 rotating log):
+   # bouncer service install --load
    ```
 4. Open the authenticated Web UI:
    ```sh
    bouncer ui
    ```
 
-Logs are written to `~/.local/state/databeets/logs/bouncer.log`.
+Logs are written to `$(brew --prefix)/var/log/bouncer.log` (or `~/.local/state/databeets/bouncer.log` when using `bouncer service install`).
 
 ## Release maintenance
 

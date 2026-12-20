@@ -1,6 +1,6 @@
 cask "bouncer-mac" do
-  version "0.1.0"
-  sha256 "6c65cb5ac6c3c2ed074fd63142ebdcfb9da7fec72ff5ae0f8d5af490270f6de5"
+  version "0.1.1"
+  sha256 "5cc44c6d494c2d19659c9a8edb223ef3ad9038119362e808c92438b8c73063ab"
 
   url "https://github.com/databeets/bouncer-mac/releases/download/v#{version}/Bouncer-v#{version}.zip"
   name "Bouncer"
