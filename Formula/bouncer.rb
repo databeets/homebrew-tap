@@ -1,8 +1,8 @@
 class Bouncer < Formula
   desc "Local capability-enforcing MCP gateway for AI coding agents"
   homepage "https://github.com/databeets/bouncer"
-  url "https://github.com/databeets/bouncer/archive/refs/tags/v0.1.2.tar.gz"
-  sha256 "10d23f22b01a748e76f7304b8f9570b6df3b75dcbd51c938240667f6fdd3c66c"
+  url "https://github.com/databeets/bouncer/archive/refs/tags/v0.1.3.tar.gz"
+  sha256 "2ef26826294f64109e949263bf1120f8920c56fd233805d801b01bb01ebded9a"
   license "MIT"
   head "https://github.com/databeets/bouncer.git", branch: "main"
 
@@ -68,7 +68,7 @@ class Bouncer < Formula
   end
 
   test do
-    assert_match "bouncer 0.1.2", shell_output("#{bin}/bouncer --version")
+    assert_match "bouncer 0.1.3", shell_output("#{bin}/bouncer --version")
     assert_match "usage: bouncer", shell_output("#{bin}/bouncer --help").downcase
 
     # Verify isolated mode (-I) blocks CWD shadowing and hostile PYTHONPATH injection.
@@ -78,6 +78,6 @@ class Bouncer < Formula
     evil = testpath/"evil"
     evil.mkpath
     (evil/"bouncer.py").write("raise RuntimeError('PYTHONPATH shadowed')\n")
-    assert_match "bouncer 0.1.2", shell_output("PYTHONPATH='#{evil}' #{bin}/bouncer --version")
+    assert_match "bouncer 0.1.3", shell_output("PYTHONPATH='#{evil}' #{bin}/bouncer --version")
   end
 end
