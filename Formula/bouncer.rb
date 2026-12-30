@@ -2,7 +2,7 @@ class Bouncer < Formula
   desc "Local capability-enforcing MCP gateway for AI coding agents"
   homepage "https://github.com/databeets/bouncer"
   url "https://github.com/databeets/bouncer/archive/refs/tags/v0.1.3.tar.gz"
-  sha256 "2ef26826294f64109e949263bf1120f8920c56fd233805d801b01bb01ebded9a"
+  sha256 "509bdaeea8fc8f21ac1ada6cabb5936080facd9965c66eadfdf8ee354af8e2a6"
   license "MIT"
   head "https://github.com/databeets/bouncer.git", branch: "main"
 

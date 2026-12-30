@@ -2,7 +2,7 @@ class Mirror < Formula
   desc "Read-only local mirror of GitHub organisations with a status API"
   homepage "https://github.com/databeets/mirror"
   url "https://github.com/databeets/mirror/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "8927dab9711c4bdf7f952f06ad9a8191d2f46aa84713f814cd23bf0441a0a35b"
+  sha256 "bdb4f9fdc1f2d32315af6f9f1f4a2c9158f33dd10feca8806417d76a1c65b26e"
   license "MIT"
   head "https://github.com/databeets/mirror.git", branch: "main"
 
