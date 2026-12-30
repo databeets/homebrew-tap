@@ -1,8 +1,8 @@
 class Mirror < Formula
   desc "Read-only local mirror of GitHub organisations with a status API"
   homepage "https://github.com/databeets/mirror"
-  url "https://github.com/databeets/mirror/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "bdb4f9fdc1f2d32315af6f9f1f4a2c9158f33dd10feca8806417d76a1c65b26e"
+  url "https://github.com/databeets/mirror/archive/refs/tags/v0.1.1.tar.gz"
+  sha256 "0931be9de67198211470365d4e8ce6638a5caa0f2ddd6aec3826448d253d6d99"
   license "MIT"
   head "https://github.com/databeets/mirror.git", branch: "main"
 
@@ -65,7 +65,7 @@ class Mirror < Formula
   end
 
   test do
-    assert_match "mirror 0.1.0", shell_output("#{bin}/mirror --version")
+    assert_match "mirror 0.1.1", shell_output("#{bin}/mirror --version")
     assert_match "github", shell_output("#{bin}/mirror sources")
 
     # Verify isolated mode (-I) blocks CWD shadowing and hostile PYTHONPATH injection.
@@ -74,6 +74,6 @@ class Mirror < Formula
     evil = testpath/"evil"
     evil.mkpath
     (evil/"mirror.py").write("raise RuntimeError('PYTHONPATH shadowed')\n")
-    assert_match "mirror 0.1.0", shell_output("PYTHONPATH='#{evil}' #{bin}/mirror --version")
+    assert_match "mirror 0.1.1", shell_output("PYTHONPATH='#{evil}' #{bin}/mirror --version")
   end
 end
