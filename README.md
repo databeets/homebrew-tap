@@ -1,6 +1,6 @@
 # Databeets Homebrew Tap
 
-Official [Homebrew](https://brew.sh) tap for **Kaban**, **Kaban Dispatcher**, **Amy Inlets**, **Bouncer**, **Kaban.app**, **Amy.app**, and **Bouncer.app**.
+Official [Homebrew](https://brew.sh) tap for **Kaban**, **Kaban Dispatcher**, **Amy Inlets**, **Bouncer**, **Mirror**, **Kaban.app**, **Amy.app**, and **Bouncer.app**.
 
 ## Install
 
@@ -19,6 +19,9 @@ brew install databeets/tap/amy-inlets
 
 # Local capability-enforcing MCP gateway for AI coding agents (`bouncer`)
 brew install databeets/tap/bouncer
+
+# Read-only local mirror of GitHub organisations with a scheduling daemon and status API (`mirror`)
+brew install databeets/tap/mirror
 
 # Native macOS board app, menu bar item, and Dock badge (macOS 26 Tahoe or newer)
 brew install --cask databeets/tap/kaban-mac
